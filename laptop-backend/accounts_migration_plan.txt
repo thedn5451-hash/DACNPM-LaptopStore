@@ -1,0 +1,92 @@
+﻿Planned operations:
+accounts.0001_admin_catalog
+    Create model Brand
+    Create model Category
+    Create model ProductModel
+    Create model Product
+accounts.0002_alter_brand_id_alter_category_id_alter_product_id_and_more
+    Alter field id on brand
+    Alter field id on category
+    Alter field id on product
+    Alter field id on productmodel
+accounts.0003_alter_brand_id_alter_category_id_alter_product_id_and_more
+    Alter field id on brand
+    Alter field id on category
+    Alter field id on product
+    Alter field id on productmodel
+accounts.0004_product_catalog_details
+    Add field cpu to product
+    Add field gpu to product
+    Add field image_urls to product
+    Add field os to product
+    Add field ram_gb to product
+    Add field screen to product
+    Add field storage_gb to product
+accounts.0005_uc02_commerce
+    Create model Order
+    Create model OrderItem
+    Create model ProductReview
+    Create model CartItem
+    Create index order_user_created_idx on field(s) user, -created_at, -id of model order
+    Create constraint order_total_nonnegative on model order
+    Create constraint order_status_valid on model order
+    Create constraint order_method_valid on model order
+    Create constraint order_payment_valid on model order
+    Create constraint order_product_unique on model orderitem
+    Create constraint order_quantity_positive on model orderitem
+    Create constraint order_price_nonnegative on model orderitem
+    Create index review_product_status_idx on field(s) product, status, -created_at of model productreview
+    Create constraint review_status_valid on model productreview
+    Create constraint review_customer_product_unique on model productreview
+    Create constraint review_rating_range on model productreview
+accounts.0006_uc04_uc07_catalog_rbac
+    Create model Attribute
+    Create model AttributeOption
+    Create model ProductAttributeValue
+    Change Meta options on product
+    Add field parent to category
+    Add field slug to category
+    Raw Python operation
+    Alter field slug on category
+    Add field attribute to attributeoption
+    Add field attribute to productattributevalue
+    Add field option to productattributevalue
+    Add field product to productattributevalue
+    Create constraint attribute_option_unique on model attributeoption
+    Create constraint attribute_option_id_attr_unique on model attributeoption
+    Create constraint product_attribute_unique on model productattributevalue
+    Create constraint attribute_value_one_kind on model productattributevalue
+    Raw Python operation -> Django doesn't expose multi-column …
+    Raw Python operation
+accounts.0007_uc05_uc08_inventory_pricing
+    Create model InventoryBatch
+    Create model Supplier
+    Change Meta options on product
+    Add field pricing_mode to product
+    Create model PricePolicy
+    Create model PriceAlert
+    Create model ProductSerial
+    Create model PurchaseReceipt
+    Create model InventoryTransaction
+    Create model PurchaseReceiptDetail
+    Add field detail to inventorybatch
+    Create model InventoryStock
+    Create model PriceHistory
+    Create constraint price_policy_valid on model pricepolicy
+    Create constraint price_alert_resolution_valid on model pricealert
+    Create constraint serial_status_valid on model productserial
+    Create constraint receipt_product_unique on model purchasereceiptdetail
+    Create constraint receipt_line_valid on model purchasereceiptdetail
+    Create constraint batch_quantity_valid on model inventorybatch
+    Create constraint receipt_confirm_fields on model purchasereceipt
+    Raw Python operation
+accounts.0008_uc03_uc06_sales_payos
+    Create model PaymentLink
+    Create model Promotion
+    Create model Coupon
+    Create model OrderAllocation
+    Create model OrderSale
+    Create constraint coupon_value_valid on model coupon
+    Raw Python operation
+accounts.0009_uc09_reports_permission
+    Raw Python operation
